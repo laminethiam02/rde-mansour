@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RIDWANE DRILLING ENGINEERING | Forage · Génie Civil · Aménagement</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #1e3a5f;
+            --primary-dark: #0b2b44;
+            --secondary: #c97e2c;
+            --secondary-light: #e6a157;
+            --gray-bg: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --white: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-lg: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .logo-text span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-light);
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            transition: 0.2s;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+            padding: 5rem 0 4rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text .badge {
+            background: var(--secondary-light);
+            color: #2c2c2c;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 550px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .hero-image {
+            flex: 0.8;
+            background: url('p1.jpeg') center/cover no-repeat;
+            border-radius: 28px;
+            min-height: 280px;
+            box-shadow: var(--shadow-lg);
+            background-color: #cfdfe9;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: 0.25s;
+            border: 1px solid #eef2ff;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .service-card p {
+            color: var(--text-light);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .atout-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .atout-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--white);
+            padding: 1.2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        .atout-item i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .profile-card {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+        }
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .profile-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .exp-list {
+            margin-top: 1rem;
+            list-style: none;
+        }
+        .exp-list li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: baseline;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.6rem;
+            margin: 2rem 0;
+        }
+        .media-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+        .media-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .video-thumb {
+            width: 100%;
+            height: 200px;
+            background: #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            gap: 12px;
+        }
+        .video-thumb i {
+            font-size: 3.5rem;
+            color: var(--secondary);
+        }
+        .video-thumb span {
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .media-card .media-info {
+            padding: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+        .media-info span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .media-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 30px;
+            padding: 4px 10px;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .modal-content img, .modal-content video {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero-image {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <div class="logo">
+                <img src="logoRDE.jpeg" alt="Ridwane Drilling Logo" onerror="this.onerror=null; this.src='https://placehold.co/60x60?text=RDE'">
+                <div class="logo-text">
+                    <h1>RIDWANE DRILLING<br><span>ENGINEERING</span></h1>
+                </div>
+            </div>
+            <div class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#atouts">Atouts</a></li>
+                <li><a href="#gerant">Gérant</a></li>
+                <li><a href="#galerie">Galerie Médias</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <div class="badge"><i class="fas fa-hard-hat"></i> ICS - TAIBA · EXPERTISE DIRECTE</div>
+                    <h1>Forage · Génie Civil · Industrie Minière</h1>
+                    <p>Entreprise sénégalaise dirigée par un Ingénieur Géologue, experte en sondages, travaux miniers et aménagement. Réactivité et conformité haut de gamme.</p>
+                    <div class="hero-stats">
+                        <div><i class="fas fa-calendar-alt"></i> Depuis 2021</div>
+                        <div><i class="fas fa-map-marker-alt"></i> Tivaoune / Darou Khoudoss</div>
+                        <div><i class="fas fa-certificate"></i> Safety certifié</div>
+                    </div>
+                    <a href="#contact" class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Demander un devis →</a>
+                </div>
+                <div class="hero-image"></div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">Nos prestations</h2>
+                <div class="cards-grid">
+                    <div class="service-card"><i class="fas fa-tint"></i><h3>Forage</h3><p>Forage d’eau, sondage, installation de pompes, maintenance.</p></div>
+                    <div class="service-card"><i class="fas fa-drafting-compass"></i><h3>Génie Civil</h3><p>Construction, terrassement, fondations, maçonnerie.</p></div>
+                    <div class="service-card"><i class="fas fa-road"></i><h3>Aménagement</h3><p>Voirie, VRD, nivellement, compactage.</p></div>
+                    <div class="service-card"><i class="fas fa-truck-moving"></i><h3>Transport</h3><p>Transport de matériaux et logistique d’équipements.</p></div>
+                    <div class="service-card"><i class="fas fa-sewer"></i><h3>Assainissement</h3><p>Réseaux d’eaux usées, drainage, collecte.</p></div>
+                    <div class="service-card"><i class="fas fa-hard-hat"></i><h3>Industrie Minière</h3><p>Sondages RC/Auger, QAQC, données géologiques.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="atouts" style="background: var(--gray-bg);">
+            <div class="container">
+                <h2 class="section-title">Nos Atouts · ICS / Taïba</h2>
+                <div class="atout-list">
+                    <div class="atout-item"><i class="fas fa-gem"></i><span><strong>Connaissance directe du site ICS</strong><br>Stage à la Division Géologie ICS-MINE (2018-2019)</span></div>
+                    <div class="atout-item"><i class="fas fa-chart-line"></i><span><strong>4+ ans expérience minière</strong><br>GCO/Eramet, Géologue d'exploration RC & Auger</span></div>
+                    <div class="atout-item"><i class="fas fa-shield-alt"></i><span><strong>Safety Representative certifié</strong><br>Certifié HSE Eramet (Mars 2025)</span></div>
+                    <div class="atout-item"><i class="fas fa-map-marked-alt"></i><span><strong>Proximité géographique</strong><br>Tivaoune, Darou Khoudoss – proche de Taïba</span></div>
+                    <div class="atout-item"><i class="fas fa-microchip"></i><span><strong>Maîtrise outils secteur</strong><br>ArcGIS Pro, Datamine, Leapfrog, QAQC</span></div>
+                    <div class="atout-item"><i class="fas fa-file-contract"></i><span><strong>Conformité juridique totale</strong><br>Entreprise en règle avec obligations légales</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gerant">
+            <div class="container">
+                <h2 class="section-title">Leadership & Expérience</h2>
+                <div class="profile-card">
+                    <div class="profile-img">
+                        <img src="mansourfondateur.jpeg" alt="Mansour NDIAYE - Ingénieur Géologue" onerror="this.src='https://placehold.co/160x160?text=M+N'">
+                    </div>
+                    <div class="profile-info">
+                        <h3>Mansour NDIAYE</h3>
+                        <p><strong>Ingénieur Géologue</strong> · Gérant & Fondateur</p>
+                        <ul class="exp-list">
+                            <li><i class="fas fa-briefcase"></i> 2021 - Aujourd’hui : Géologue d’exploration - GCO / Eramet (Sondages RC & Auger)</li>
+                            <li><i class="fas fa-briefcase"></i> 2020 - 2021 : Chef de projet - Réalisation de forages à Mboro, Ridwane Drilling</li>
+                            <li><i class="fas fa-graduation-cap"></i> 2018-2019 : Stagiaire Ingénieur Géologue - ICS-MINE (Division Géologie)</li>
+                            <li><i class="fas fa-university"></i> Master Géologie – Ressources Minérales, UCAD Dakar (2019)</li>
+                        </ul>
+                        <div class="hero-stats" style="margin-top: 1rem;">
+                            <span><i class="fas fa-phone-alt"></i> +221 78 186 79 78</span>
+                            <span><i class="fas fa-envelope"></i> ridwane.contact@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galerie" style="background: #fefcf5;">
+            <div class="container">
+                <h2 class="section-title">Nos réalisations en images & vidéos</h2>
+                <p style="margin-bottom: 1rem;">Galerie : chantiers, forages, génie civil. Cliquez sur une photo ou vidéo pour agrandir / lire.</p>
+                <div id="galleryContainer" class="gallery-grid">
+                    <div class="media-card" data-type="image" data-src="p1.jpeg">
+                        <img src="p1.jpeg" alt="Forage eau profond" onerror="this.src='https://placehold.co/600x400?text=p1.jpeg'">
+                        <div class="media-info"><span>Forage eau - Projet Mboro</span></div>
+                        <div class="media-overlay"><i class="fas fa-image"></i> Photo</div>
+                    </div>
+                    <div class="media-card" data-type="image" data-src="p2.jpeg">
+                        <img src="p2.jpeg" alt="Génie civil / VRD" onerror="this.src='https://placehold.co/600x400?text=p2.jpeg'">
+                        <div class="media-info"><span>Travaux VRD & aménagement</span></div>
+                        <div class="media-overlay"><i class="fas fa-image"></i> Photo</div>
+                    </div>
+                    <div class="media-card" data-type="image" data-src="p3.jpeg">
+                        <img src="p3.jpeg" alt="Sondage minier ICS" onerror="this.src='https://placehold.co/600x400?text=p3.jpeg'">
+                        <div class="media-info"><span>Sondage RC / Site minier</span></div>
+                        <div class="media-overlay"><i class="fas fa-image"></i> Photo</div>
+                    </div>
+                    <div class="media-card" data-type="video_local" data-src="video1.mp4">
+                        <div class="video-thumb"><i class="fas fa-play-circle fa-3x"></i><span>Vidéo Forage 1</span></div>
+                        <div class="media-info"><span>🎥 Opération de forage</span></div>
+                        <div class="media-overlay"><i class="fas fa-video"></i> Vidéo MP4</div>
+                    </div>
+                    <div class="media-card" data-type="video_local" data-src="video2.mp4">
+                        <div class="video-thumb"><i class="fas fa-play-circle fa-3x"></i><span>Vidéo Génie civil</span></div>
+                        <div class="media-info"><span>🏗️ Terrassement & fondations</span></div>
+                        <div class="media-overlay"><i class="fas fa-video"></i> Vidéo MP4</div>
+                    </div>
+                    <div class="media-card" data-type="video_local" data-src="video3.mp4">
+                        <div class="video-thumb"><i class="fas fa-play-circle fa-3x"></i><span>Vidéo Exploration minière</span></div>
+                        <div class="media-info"><span>⛏️ Carottage & QAQC</span></div>
+                        <div class="media-overlay"><i class="fas fa-video"></i> Vidéo MP4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact avec localisation exacte : Grande Mosquée de Darou Khoudoss -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact & Devis</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; background: white; border-radius: 32px; padding: 2rem; box-shadow: var(--shadow);">
+                    <div style="flex:1">
+                        <h3>RIDWANE DRILLING ENGINEERING</h3>
+                        <p><i class="fas fa-map-pin"></i> Tivaoune, Darou Khoudoss, Mérina Fall, Sénégal<br><small>(Grande Mosquée de Darou Khoudoss)</small></p>
+                        <p><i class="fas fa-phone-alt"></i> +221 78 186 79 78 / +221 76 552 14 79</p>
+                        <p><i class="fas fa-envelope"></i> ridwane.contact@gmail.com</p>
+                        <p><i class="fas fa-building"></i> Entreprise Individuelle · NINEA : À jour</p>
+                        <div style="margin-top: 1.5rem;">
+                            <!-- Intégration du lien Google Maps fourni par l'utilisateur -->
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1234!2d-16.8649707!3d15.1025033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec1cb1d5feca019%3A0x51a8ca1a85d31c68!2sGrande%20Mosqu%C3%A9e%20de%20Darou%20Khoudoss!5e0!3m2!1sfr!2ssn!4v1234567890" 
+                                width="100%" 
+                                height="200" 
+                                style="border-radius: 20px; border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                            <p style="font-size:0.75rem; margin-top:5px;">
+                                <a href="https://www.google.com/maps/place/Grande+Mosqu%C3%A9e+de+Darou+Khoudoss/@15.1025033,-16.8649707,17z/data=!4m6!3m5!1s0xec1cb1d5feca019:0x51a8ca1a85d31c68!8m2!3d15.1025033!4d-16.8649707!16s%2Fg%2F11c1rts6dc" target="_blank" style="color:var(--secondary);">
+                                    Ouvrir dans Google Maps →
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    <div style="flex:1">
+                        <form id="simpleContact">
+                            <div style="margin-bottom: 1rem;"><input type="text" placeholder="Nom & prénom" style="width:100%; padding:12px; border-radius: 40px; border:1px solid #cbd5e1;"></div>
+                            <div style="margin-bottom: 1rem;"><input type="email" placeholder="Email" style="width:100%; padding:12px; border-radius: 40px; border:1px solid #cbd5e1;"></div>
+                            <div style="margin-bottom: 1rem;"><textarea placeholder="Demande de service / devis" rows="3" style="width:100%; padding:12px; border-radius: 20px; border:1px solid #cbd5e1;"></textarea></div>
+                            <button type="button" class="btn-primary" onclick="alert('Message envoyé (démonstration). Contact direct : ridwane.contact@gmail.com')">Envoyer message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 RIDWANE DRILLING ENGINEERING — Forage, Génie Civil, Aménagement & Mining Services  |  Sénégal</p>
+            <p style="margin-top: 0.5rem;">Siège : Tivaoune, Darou Khoudoss, Mérina Fall - Grande Mosquée de Darou Khoudoss</p>
+        </div>
+    </footer>
+
+    <div id="mediaModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+        const galleryContainer = document.getElementById('galleryContainer');
+        const modal = document.getElementById('mediaModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeModal = document.querySelector('.close-modal');
+
+        function openMedia(mediaCard) {
+            const type = mediaCard.dataset.type;
+            const src = mediaCard.dataset.src;
+            modalContent.innerHTML = '';
+            if (type === 'image') {
+                const img = document.createElement('img');
+                img.src = src;
+                img.style.maxWidth = '90vw';
+                img.style.maxHeight = '80vh';
+                img.style.borderRadius = '16px';
+                modalContent.appendChild(img);
+            } 
+            else if (type === 'video_local') {
+                if (src && src.includes('youtube.com/embed')) {
+                    const iframe = document.createElement('iframe');
+                    iframe.width = "800";
+                    iframe.height = "450";
+                    iframe.src = src + "?autoplay=1";
+                    iframe.frameBorder = "0";
+                    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                    iframe.allowFullscreen = true;
+                    modalContent.appendChild(iframe);
+                } else {
+                    const videoElem = document.createElement('video');
+                    videoElem.src = src;
+                    videoElem.controls = true;
+                    videoElem.autoplay = true;
+                    videoElem.style.maxWidth = '90vw';
+                    videoElem.style.maxHeight = '85vh';
+                    videoElem.style.borderRadius = '16px';
+                    modalContent.appendChild(videoElem);
+                    videoElem.play().catch(e => console.log("autoplay bloqué"));
+                }
+            }
+            modal.style.display = 'flex';
+        }
+
+        function bindMediaClick() {
+            document.querySelectorAll('.media-card').forEach(card => {
+                card.removeEventListener('click', mediaClickHandler);
+                card.addEventListener('click', mediaClickHandler);
+            });
+        }
+
+        function mediaClickHandler(e) {
+            openMedia(this);
+        }
+
+        closeModal.addEventListener('click', () => modal.style.display = 'none');
+        window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+        
+        bindMediaClick();
+    </script>
+</body>
+</html>
